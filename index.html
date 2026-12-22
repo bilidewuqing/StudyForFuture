@@ -145,11 +145,35 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
 </div>
 <script>
 const characters=[
- {id:'yuzuki',name:'月见 · Yuzuki',emoji:'🌙',quote:'「不用着急，一题一题来就好。」',high:'太棒了！你的努力正在一点点发光。',mid:'已经很不错了。我们把遗漏的知识再整理一次吧。',low:'没关系，错误也是学习的一部分。我陪你重新理解。'},
- {id:'rin',name:'凛 · Rin',emoji:'🌸',quote:'「今天也一起加油，目标就在前方！」',high:'漂亮的表现！继续保持这份专注！',mid:'做得不错！再检查一下不熟悉的部分。',low:'别灰心，下一次一定会更熟练。先把错题弄懂！'},
- {id:'noct',name:'诺克丝 · Nox',emoji:'🦇',quote:'「安静下来，答案会在思考中显现。」',high:'出色。你已经掌握了这些知识的核心。',mid:'基础已经建立，接下来补足细节。',low:'暂时还没完全掌握。分析错误，比急着得分更重要。'}
-];
-let selectedCharacter='yuzuki',questions=[],session=[],index=0,results=[],lastMode='mixed',startedAt=0,answered=false,sortOrder=[];
+ {
+  id:'yukimi',
+  name:'雪见凛 · Yukimi Rin',
+  emoji:'❄️',
+  quote:'「不用着急，我会陪着你，一步一步进步。」',
+  high:'非常出色！我就知道你的努力一定会有成果。今天也值得好好表扬呢。',
+  mid:'已经做得很好了。不过，还有一些知识值得我们一起深入理解。',
+  low:'没关系，不要因为一次成绩而否定自己。我们慢慢分析错误，好吗？'
+ },
+ {
+  id:'hina',
+  name:'朝日阳菜 · Asahi Hina',
+  emoji:'☀️',
+  quote:'「好啦好啦！今天也要充满干劲地向前冲！」',
+  high:'哇！满分表现！这就是努力的成果嘛！今天的你超级厉害！',
+  mid:'不错不错！不过还可以更好哦！下一次我们挑战更高的分数！',
+  low:'诶？！这次有点不顺利呢！没关系，打起精神！姐姐陪你重新挑战！'
+ },
+ {
+  id:'mio',
+  name:'朝日澪 · Asahi Mio',
+  emoji:'🩵',
+  quote:'「慢慢来，认真理解每一个知识点就好。」',
+  high:'真的很棒呢。你的认真和坚持，我都有好好看见。',
+  mid:'整体已经不错了。我整理了一下容易遗漏的地方，我们再看看吧。',
+  low:'不用着急。我觉得我们可以先从最基础的地方重新理解。'
+ }
+]; 
+let selectedCharacter='yukimi',questions=[],session=[],index=0,results=[],lastMode='mixed',startedAt=0,answered=false,sortOrder=[];
 const sample=[
 {id:'s1',type:'choice',subject:'Accounting · Conceptual Framework',q:'Which of the following is a fundamental qualitative characteristic of useful financial information?',options:['Comparability','Relevance','Timeliness','Verifiability'],answer:'Relevance',explain:'Relevance is a fundamental qualitative characteristic. Comparability, timeliness and verifiability are enhancing qualitative characteristics.'},
 {id:'s2',type:'blank',subject:'Accounting · Conceptual Framework',q:'The two fundamental qualitative characteristics are ____ and faithful representation.',answer:'relevance',keywords:['relevance'],explain:'The two fundamental qualitative characteristics are relevance and faithful representation.'},
