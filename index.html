@@ -382,7 +382,36 @@ function updateStats(){
  let done=Number(localStorage.getItem('sff_done')||0);
  1et correct=Number(localStorage.getItem('sff_correct')||0);
  1et sets=Number(localStorage.getItem('sff_sets')||0);
- document.getElementById('statDone').textContent=done;document.getElementById('statAccuracy').textContent=done?Math.round(correct/done*100)+'%':'—';document.getElementById('statSets').textContent=sets}
+ document.getElementById('ProfileStatDone').textContent=done;
+ 
+ document.getElementById('profileStatAccuracy').textContent=
+  done?Math.round(correct/done*100)+'%':'—';
+ 
+ document.getElementById('profileStatSets').textContent=sets;
+}
+
+function loadPlayerName(){
+ let name=localStorage.getItem('sff_player_name')||'See';
+
+ document.getElementById('playerNameLabel').textContent=name;
+ document.getElementById('profileNameInput').value=name;
+}
+
+function savePlayerName(){
+ let name=document.getElementById('profileNameInput').value.trim();
+
+ if(!name){
+  alert('玩家名称不能为空。');
+  return;
+ }
+
+ localStorage.setItem('sff_player_name',name);
+
+ document.getElementById('playerNameLabel').textContent=name;
+
+ alert('玩家名称保存成功！');
+}
+ 
 const typeNames={choice:'选择题',blank:'填空题',short:'简答题',tf:'判断题',match:'配对题',sort:'排序题'};
 function startPractice(mode){lastMode=mode;let pool=questions.filter(q=>mode==='mixed'||q.type===mode);if(!pool.length){alert('这个题型暂时没有题目，请先到题库添加。');showView('bank');return}
  if(mode==='mixed'){let plan=['choice','choice','choice','choice','choice','blank','blank','blank','blank','blank','tf','tf','tf','tf','tf','short','short','short','short','short'];session=[];plan.forEach(t=>{let p=questions.filter(q=>q.type===t);if(p.length)session.push(...shuffle(p).slice(0,Math.min(p.length,5)))});session=shuffle(session).slice(0,20);if(session.length<1)session=shuffle(pool).slice(0,20)}else session=shuffle(pool).slice(0,Math.min(20,pool.length));
