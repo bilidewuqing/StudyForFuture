@@ -18,6 +18,107 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
 .qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px}.qtitle{font-size:22px;margin:15px 0}.question{font-size:18px;margin:15px 0 20px}.answers{display:grid;gap:10px}.answer{display:flex;gap:10px;align-items:center;text-align:left;background:#1b223c;padding:14px;border-radius:13px}.answer.selected{border-color:var(--purple);background:#302651}.answer.correct{border-color:#4ade80}.answer.wrong{border-color:#fb7185}.answer input{accent-color:#a78bfa}.field{width:100%;background:#0e1427;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none}.field:focus{border-color:var(--purple)}textarea.field{min-height:125px;resize:vertical}.feedback{margin-top:16px;padding:14px;border-radius:13px;background:#202641;border:1px solid var(--line)}.feedback.good{border-color:#4ade8066}.feedback.bad{border-color:#fb718566}.feedback h4{margin:0 0 6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#292e4d;color:#d7ccff;font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:8px 0}.match-row select{min-width:0}.sort-item{padding:12px;background:#202744;border:1px solid var(--line);border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}.sort-item button{padding:5px 10px}.result-score{font-size:54px;font-weight:800;color:var(--cyan);line-height:1}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.result-grid .stat{text-align:center}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.editor-list{display:grid;gap:10px}.editor-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#11172b}
 @media(max-width:760px){.wrap{padding:14px}.hero{grid-template-columns:1fr}.character{min-height:170px}.avatar{width:100px;height:125px;font-size:58px}.tiles{grid-template-columns:repeat(2,1fr)}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:20px}.two{grid-template-columns:1fr}.top{align-items:flex-start}.top-actions button{padding:8px 10px}.result-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.tiles{grid-template-columns:1fr 1fr}.tile{padding:13px}.qtitle{font-size:19px}}
+
+/* Player Profile Entry */
+.player-entry{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:6px 12px 6px 6px;
+ background:#171b33;
+ border:1px solid var(--line);
+ border-radius:16px;
+ text-align:left;
+ min-width:0;
+}
+
+.player-entry img{
+ width:42px;
+ height:42px;
+ border-radius:12px;
+ object-fit:cover;
+ object-position:top;
+}
+
+.player-entry span{
+ display:flex;
+ flex-direction:column;
+}
+
+.player-entry b{
+ font-size:14px;
+}
+
+.player-entry small{
+ font-size:9px;
+ color:var(--muted);
+ letter-spacing:1px;
+}
+
+.player-arrow{
+ color:var(--cyan);
+ font-size:22px;
+}
+
+.profile-character{
+ display:flex;
+ align-items:center;
+ gap:20px;
+ margin:20px 0;
+ padding:18px;
+ background:#171b33;
+ border:1px solid var(--line);
+ border-radius:18px;
+}
+
+.profile-character img{
+ width:120px;
+ height:155px;
+ object-fit:cover;
+ object-position:top;
+ border-radius:16px;
+ border:2px solid #ffffff44;
+}
+
+.profile-character h3{
+ margin:0 0 6px;
+}
+
+.profile-info{
+ display:grid;
+ gap:10px;
+ max-width:450px;
+}
+
+.profile-stats{
+ margin-top:12px;
+}
+
+@media(max-width:500px){
+ .player-entry{
+  gap:7px;
+  padding:5px 8px 5px 5px;
+ }
+
+ .player-entry img{
+  width:36px;
+  height:36px;
+ }
+
+ .player-entry small{
+  font-size:8px;
+ }
+
+ .profile-character{
+  gap:12px;
+  padding:13px;
+ }
+
+ .profile-character img{
+  width:95px;
+  height:130px;
+ }
+} 
 </style>
 </head>
 <body>
@@ -67,6 +168,51 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
  <div class="panel mode"><div><b>星光综合试炼</b><div class="small">混合题型 · 自动统计 · 角色结算评价</div></div><button class="primary" onclick="startPractice('mixed')">进入试炼</button></div>
 </main>
 
+<section id="profile" class="view">
+ <div class="panel">
+
+  <div class="eyebrow">PLAYER PROFILE</div>
+  <h2>我的个人资料</h2>
+
+  <div class="profile-character">
+   <img id="profileAvatar" src="IMG_0495.jpeg" alt="当前角色">
+   <div>
+    <h3 id="profileCharacterName">雪见凛 · Yukimi Rin</h3>
+    <p class="muted">StudyForFuture 学习者</p>
+    <button onclick="showView('characters')">更换学习伙伴</button>
+   </div>
+  </div>
+
+  <div class="profile-info">
+   <label class="small">玩家名称</label>
+   <input id="profileNameInput" class="field" placeholder="输入你的名称">
+   <button class="primary" onclick="savePlayerName()">保存名称</button>
+  </div>
+
+  <h3 style="margin-top:25px">学习数据</h3>
+
+  <section class="stats profile-stats">
+   <div class="stat">
+    <strong id="profileStatDone">0</strong>
+    <span>累计完成题目</span>
+   </div>
+
+   <div class="stat">
+    <strong id="profileStatAccuracy">—</strong>
+    <span>练习正确率</span>
+   </div>
+
+   <div class="stat">
+    <strong id="profileStatSets">0</strong>
+    <span>完成练习次数</span>
+   </div>
+  </section>
+
+  <button class="ghost" onclick="showView('home')">← 返回首页</button>
+
+ </div>
+</section>
+ 
 <section id="practice" class="view">
  <div class="panel">
   <div class="qtop"><span id="practiceMode">混合练习</span><span id="qCounter">第 1 / 20 题</span></div><div class="bar"><i id="progress"></i></div>
@@ -192,12 +338,51 @@ const sample=[
 {id:'s5',type:'match',subject:'Accounting · Conceptual Framework',q:'Match each qualitative characteristic with its description.',pairs:[['Relevance','Can make a difference to users’ decisions'],['Faithful representation','Complete, neutral and free from error'],['Comparability','Enables users to identify similarities and differences']],answer:'',explain:'Relevance 关注决策影响；faithful representation 要求完整、中立、无错误；comparability 帮助比较异同。'},
 {id:'s6',type:'sort',subject:'Study skills',q:'Arrange these steps into a sensible study cycle.',items:['Review the topic','Attempt practice questions','Check and understand mistakes','Revise weak areas'],answer:'Review the topic|Attempt practice questions|Check and understand mistakes|Revise weak areas',explain:'先复习知识，再练习，理解错误，最后针对弱项复习。'}
 ];
-function load(){try{const saved=localStorage.getItem('sff_questions');if(saved!==null&&!localStorage.getItem('sff_questions_backup')){try{localStorage.setItem('sff_questions_backup',saved)}catch(e){console.warn('无法创建本地备份，但原题库不会被覆盖。',e)}}questions=JSON.parse(saved)||sample.slice()}catch{questions=sample.slice()}try{selectedCharacter=localStorage.getItem('sff_character')||'yuzuki'}catch{}renderHome();renderBank();renderCharacters();updateStats()}
+function load(){
+ try{
+  const saved=localStorage.getItem('sff_questions');
+  if(saved!==null&&!localStorage.getItem('sff_questions_backup')){
+   try{
+    localStorage.setItem('sff_questions_backup',saved)
+   }catch(e){
+    console.warn('无法创建本地备份，但原题库不会被覆盖。',e);
+   }
+  }
+  questions=JSON.parse(saved)||sample.slice();
+ }catch{
+  questions=sample.slice();
+ }
+ 
+ try{
+  selectedCharacter=localStorage.getItem('sff_character')||'yukimi';
+ }catch{}
+ 
+ renderHome();
+ loadPlayerName();
+ renderBank();
+ renderCharacters();
+ updateStats();
+}
 function persist(){const old=localStorage.getItem('sff_questions');if(old!==null)localStorage.setItem('sff_questions_backup',old);localStorage.setItem('sff_questions',JSON.stringify(questions))}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='bank')renderBank();if(id==='home')updateStats();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ 
+ if(id==='bank')renderBank();
+ if(id==='home')updateStats();
+ if(id==='profile')updateStats();
+ 
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 function char(){return characters.find(c=>c.id===selectedCharacter)||characters[0]}
-function renderHome(){const avatar=pdf.getElementById('homeAvatar');if(avatar.tagName==='IMG'){avatar.src='yukimi.pdf';avatar.alt='雪见凛';}else{avatar.testContent=char().emoji;}pdf.getElementById('homeCharName').textContent=char().name;pdf.getElementById('homeQuote').textContent=char().quote;}
-function updateStats(){let done=Number(localStorage.getItem('sff_done')||0),correct=Number(localStorage.getItem('sff_correct')||0),sets=Number(localStorage.getItem('sff_sets')||0);document.getElementById('statDone').textContent=done;document.getElementById('statAccuracy').textContent=done?Math.round(correct/done*100)+'%':'—';document.getElementById('statSets').textContent=sets}
+function renderHome(){
+ 
+ const avatar=pdf.getElementById('homeAvatar');if(avatar.tagName==='IMG'){avatar.src='yukimi.pdf';avatar.alt='雪见凛';}else{avatar.testContent=char().emoji;}pdf.getElementById('homeCharName').textContent=char().name;pdf.getElementById('homeQuote').textContent=char().quote;}
+function updateStats(){
+ let done=Number(localStorage.getItem('sff_done')||0);
+ 1et correct=Number(localStorage.getItem('sff_correct')||0);
+ 1et sets=Number(localStorage.getItem('sff_sets')||0);
+ document.getElementById('statDone').textContent=done;document.getElementById('statAccuracy').textContent=done?Math.round(correct/done*100)+'%':'—';document.getElementById('statSets').textContent=sets}
 const typeNames={choice:'选择题',blank:'填空题',short:'简答题',tf:'判断题',match:'配对题',sort:'排序题'};
 function startPractice(mode){lastMode=mode;let pool=questions.filter(q=>mode==='mixed'||q.type===mode);if(!pool.length){alert('这个题型暂时没有题目，请先到题库添加。');showView('bank');return}
  if(mode==='mixed'){let plan=['choice','choice','choice','choice','choice','blank','blank','blank','blank','blank','tf','tf','tf','tf','tf','short','short','short','short','short'];session=[];plan.forEach(t=>{let p=questions.filter(q=>q.type===t);if(p.length)session.push(...shuffle(p).slice(0,Math.min(p.length,5)))});session=shuffle(session).slice(0,20);if(session.length<1)session=shuffle(pool).slice(0,20)}else session=shuffle(pool).slice(0,Math.min(20,pool.length));
