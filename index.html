@@ -131,7 +131,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
   <small>PLAYER PROFILE</small>
  </span>
   <span class="player-arrow">›</span>
-</button>
+</div>
   
  <div class="top-actions">
   <button class="ghost" onclick="showView('home')">⌂ 首页</button>
@@ -376,8 +376,34 @@ function showView(id){
 }
 function char(){return characters.find(c=>c.id===selectedCharacter)||characters[0]}
 function renderHome(){
+ const avatar = document.getElementById('homeAvatar');
+ const profileAvatar = document.getElementById('profileAvatar');
  
- const avatar=pdf.getElementById('homeAvatar');if(avatar.tagName==='IMG'){avatar.src='yukimi.pdf';avatar.alt='雪见凛';}else{avatar.testContent=char().emoji;}pdf.getElementById('homeCharName').textContent=char().name;pdf.getElementById('homeQuote').textContent=char().quote;}
+ // 当前学习伙伴的图片
+ const characterImages = {
+  yukimi: 'yukimi.png'
+ };
+ const image = characterImages[selectedCharacter] || 'yukimi.png';
+
+ // 更新首页角色图片
+ if(avatar){
+  avatar.src = image;
+  avatar.alt = char().name;
+ }
+
+ // 更新个人资料页角色图片
+ if(profileAvatar){
+  profileAvatar.src = image;
+  profileAvatar.alt = char().name;
+ }
+
+ // 更新角色名称和鼓励语
+ document.getElementById('homeCharName').textContent = char().name;
+ document.getElementById('homeQuote').textContent = char().quote;
+
+ document.getElementById('profileCharacterName').textContent = char().name;
+}
+
 function updateStats(){
  let done=Number(localStorage.getItem('sff_done')||0);
  1et correct=Number(localStorage.getItem('sff_correct')||0);
