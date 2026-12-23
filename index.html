@@ -23,8 +23,21 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
 <body>
 <div class="wrap">
 <header class="top">
- <div class="brand"><div class="logo">✦</div><div><h1>StudyForFuture</h1><small>LEARN BEYOND THE STARS</small></div></div>
- <div class="top-actions"><button class="ghost" onclick="showView('home')">⌂ 首页</button><button class="ghost" onclick="showView('bank')">▤ 题库</button><button class="ghost" onclick="showView('voice')">🎙️ 语音背诵</button><button class="ghost" onclick="showView('characters')">✧ 角色</button></div>
+ <div class="player-entry" onclick="showView('profile')">
+  <img src="IMG_0495.jpeg" alt="玩家头像">
+  <span>
+  <b id="playerNameLabel">See</b>
+  <small>PLAYER PROFILE</small>
+ </span>
+  <span class="player-arrow">›</span>
+</button>
+  
+ <div class="top-actions">
+  <button class="ghost" onclick="showView('home')">⌂ 首页</button>
+  <button class="ghost" onclick="showView('bank')">▤ 题库</button>
+  <button class="ghost" onclick="showView('voice')">🎙️ 语音背诵</button>
+  <button class="ghost" onclick="showView('characters')">✧ 角色</button>
+ </div>
 </header>
 
 <main id="home" class="view active">
@@ -39,9 +52,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
    <img class="avatar" id="homeAvatar" src="IMG_0495.jpeg" alt="雪见凛">
    <div><span class="pill">当前学习伙伴</span><h3 id="homeCharName">月见凛 · Yukimi</h3><div class="quote" id="homeQuote">「不用着急，一题一题来就好。」</div><button class="ghost" style="margin-top:12px" onclick="showView('characters')">更换角色 →</button></div>
   </div>
- </section>
- <section class="stats">
-  <div class="stat"><strong id="statDone">0</strong><span>累计完成题目</span></div><div class="stat"><strong id="statAccuracy">—</strong><span>练习正确率</span></div><div class="stat"><strong id="statSets">0</strong><span>完成练习次数</span></div>
  </section>
  <div class="section-head"><div><h2>选择练习模式</h2><p>选择一种题型，或让系统为你随机组合。</p></div></div>
  <section class="tiles">
