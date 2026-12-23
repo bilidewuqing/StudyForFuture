@@ -406,9 +406,9 @@ function renderHome(){
 
 function updateStats(){
  let done=Number(localStorage.getItem('sff_done')||0);
- 1et correct=Number(localStorage.getItem('sff_correct')||0);
- 1et sets=Number(localStorage.getItem('sff_sets')||0);
- document.getElementById('ProfileStatDone').textContent=done;
+ let correct=Number(localStorage.getItem('sff_correct')||0);
+ let sets=Number(localStorage.getItem('sff_sets')||0);
+ document.getElementById('profileStatDone').textContent=done;
  
  document.getElementById('profileStatAccuracy').textContent=
   done?Math.round(correct/done*100)+'%':'—';
